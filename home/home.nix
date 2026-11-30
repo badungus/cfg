@@ -23,6 +23,9 @@ in
   home.username = "badungus";
   home.homeDirectory = "/home/badungus";
   home.stateVersion = "26.05";
+  # nixpkgs-unstable + home-manager master are both rolling; the version
+  # numbers drift apart between `nix flake update`s, which is harmless.
+  home.enableNixpkgsReleaseCheck = false;
 
   xdg.configFile =
     lib.genAttrs dotfiles (name: { source = link name; })
