@@ -12,7 +12,6 @@ let
     "dms"
     "nvim"
     "kitty"
-    "alacritty"
     "cava"
     "gtk-3.0"
     "gtk-4.0"

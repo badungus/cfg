@@ -6,7 +6,7 @@ All of this machine's config: the NixOS system config and the user dotfiles (thr
 flake.nix                    entry point (nixpkgs + home-manager)
 hosts/nixos/                 system config (configuration.nix, hardware-configuration.nix)
 home/home.nix                Home Manager: links dotfiles/ into ~/.config
-dotfiles/                    niri, DankMaterialShell (dms), nvim, kitty, alacritty, cava, gtk
+dotfiles/                    niri, DankMaterialShell (dms), nvim, kitty, cava, gtk
 ```
 
 ## Apply changes
