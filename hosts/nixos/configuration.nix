@@ -220,8 +220,8 @@ programs.neovim = {
         doCheck = false; # skip the build's "can every module be required" check
       })
     ];
-    # System-wide init (also used by `sudo nvim`); see nvim.lua.
-    customLuaRC = builtins.readFile ./nvim.lua;
+    # System-wide init (also used by `sudo nvim`).
+    customLuaRC = builtins.readFile ../../dotfiles/nvim/init.lua;
   };
 };
 

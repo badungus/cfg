@@ -1,6 +1,7 @@
--- System-wide Neovim config, loaded by programs.neovim in configuration.nix
--- (so it also applies to `sudo nvim`). Because of that, nvim does NOT read
--- ~/.config/nvim/init.lua. Changes here need `sudo nixos-rebuild switch`.
+-- System-wide Neovim config, loaded by programs.neovim in
+-- hosts/nixos/configuration.nix (so it also applies to `sudo nvim`).
+-- Changes here need `sudo nixos-rebuild switch`; editing this file alone
+-- does not affect a running/new nvim until then.
 
 -- Transparent background ---------------------------------------------------
 -- kitty's own background (background_opacity 0.85) shows through, matching
