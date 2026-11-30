@@ -84,12 +84,8 @@ services.displayManager.dux-greeter = {
   };
 };
 
-services.ollama = {
-  enable = true;
-    loadModels = [
-    "qwen2.5-coder:3b"
-  ];
-};
+# Models are managed separately in ~/code/ki-kurs/ollama.nix
+services.ollama.enable = true;
 
 
 
