@@ -1,0 +1,5 @@
+
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/mailto=brave-browser.desktop
+application/pdf=xournal-qt.desktop

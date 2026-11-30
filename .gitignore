@@ -1,0 +1,11 @@
+result
+result-*
+*.hm-bak
+*.bak
+*.bak2
+*.backup*
+*.dmsbackup*
+__pycache__/
+dotfiles/dms/plugins/
+dotfiles/dms/.changelog-*
+dotfiles/dms/.firstlaunch

@@ -1,0 +1,185 @@
+// ─── Key bindings ───────────────────────────────────────────────
+// Mod = Super (the Windows/Cmd key).
+//
+// Mental model: columns scroll LEFT/RIGHT (H/L), windows inside a column
+// stack UP/DOWN (J/K), and workspaces stack UP/DOWN as a separate axis
+// (U/I or Super+1..9).
+//
+// Modifier convention:
+//   Super            focus / act
+//   Super+Shift      move the thing
+//   Super+Ctrl       the other variant (consume/expel, finer control)
+//
+// Arrow keys are intentionally unbound — hjkl only.
+// Show this list at any time with Super+Slash.
+binds {
+    // ── Help ──
+    Super+Slash { show-hotkey-overlay; }
+
+    // ── Apps ──
+    // Super+Space (spotlight) and Super+T (terminal) live in dms/binds.kdl.
+    Super+Return hotkey-overlay-title="Terminal" { spawn "kitty"; }
+    Super+B      hotkey-overlay-title="Browser" { spawn "brave"; }
+    Super+E      hotkey-overlay-title="Editor (nvim)" { spawn "kitty" "-e" "nvim"; }
+
+    // No file manager is installed. Add one to your NixOS config
+    // (environment.systemPackages = [ pkgs.yazi ];) then uncomment:
+    // Super+N hotkey-overlay-title="Files" { spawn "kitty" "-e" "yazi"; }
+
+    Super+Q repeat=false { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "close"; }
+
+    // ── Focus: columns left/right, windows up/down ──
+    // Landing on a narrow column also resizes the one you came from so the
+    // pair fits (conflicts -> 50/50). See scripts/fit-width.py.
+    Super+H { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-left"; }
+    Super+L { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-right"; }
+    Super+J { focus-window-down; }
+    Super+K { focus-window-up; }
+
+    Super+Home { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-first"; }
+    Super+End  { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-last"; }
+
+    // ── Move the focused window/column ──
+    Super+Shift+H { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "move-left"; }
+    Super+Shift+L { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "move-right"; }
+    Super+Shift+J { move-window-down; }
+    Super+Shift+K { move-window-up; }
+
+    Super+Shift+Home { move-column-to-first; }
+    Super+Shift+End  { move-column-to-last; }
+
+    // ── Build / break up columns ──
+    // Pull a lone window into the neighbouring column, or push it back out.
+    Super+Ctrl+H { consume-or-expel-window-left; }
+    Super+Ctrl+L { consume-or-expel-window-right; }
+    // Pull the column to the right into the bottom of this one, or expel.
+    Super+Comma  { consume-window-into-column; }
+    Super+Period { expel-window-from-column; }
+    // Show a multi-window column as vertical tabs instead of a vertical split.
+    Super+W { toggle-column-tabbed-display; }
+
+    // ── Workspaces (the vertical axis) ──
+    Super+U { focus-workspace-down; }
+    Super+I { focus-workspace-up; }
+    // Carry the current column to the workspace above/below.
+    Super+Ctrl+U { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws-down"; }
+    Super+Ctrl+I { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws-up"; }
+    // Reorder the workspace itself in the list.
+    Super+Shift+U { move-workspace-down; }
+    Super+Shift+I { move-workspace-up; }
+
+    Super+Page_Down { focus-workspace-down; }
+    Super+Page_Up   { focus-workspace-up; }
+
+    // niri workspaces are dynamic: an index past the last one resolves to
+    // the bottommost empty workspace, so these are "best effort" jumps.
+    Super+1 { focus-workspace 1; }
+    Super+2 { focus-workspace 2; }
+    Super+3 { focus-workspace 3; }
+    Super+4 { focus-workspace 4; }
+    Super+5 { focus-workspace 5; }
+    Super+6 { focus-workspace 6; }
+    Super+7 { focus-workspace 7; }
+    Super+8 { focus-workspace 8; }
+    Super+9 { focus-workspace 9; }
+
+    Super+Shift+1 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=1"; }
+    Super+Shift+2 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=2"; }
+    Super+Shift+3 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=3"; }
+    Super+Shift+4 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=4"; }
+    Super+Shift+5 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=5"; }
+    Super+Shift+6 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=6"; }
+    Super+Shift+7 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=7"; }
+    Super+Shift+8 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=8"; }
+    Super+Shift+9 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "ws=9"; }
+
+    // ── Overview ──
+    Super+Tab { toggle-overview; }
+
+    // ── Scroll wheel ──
+    // Direction follows your natural-scroll setting. Rate-limited so a
+    // flick doesn't fly through five workspaces.
+    Super+WheelScrollDown  cooldown-ms=150 { focus-workspace-down; }
+    Super+WheelScrollUp    cooldown-ms=150 { focus-workspace-up; }
+    Super+WheelScrollRight { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-right"; }
+    Super+WheelScrollLeft  { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-left"; }
+    // Touchpad: Super + two-finger sideways scroll = Super+H/L. Rate-limited,
+    // because one swipe sends many scroll events.
+    Super+TouchpadScrollRight cooldown-ms=300 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-right"; }
+    Super+TouchpadScrollLeft  cooldown-ms=300 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-left"; }
+
+    // ── Sizing ──
+    // Cycles the presets in cfg/layout.kdl: 100% -> 50% -> 33% -> 100%.
+    // scripts/fit-width.py also resizes the neighbouring column (right, or
+    // left if this is the last one) to the remainder: 50/50, 33/67. So the
+    // pair always fits on screen and nothing is cut in half.
+    Super+R       { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "next"; }
+    Super+Shift+R { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "prev"; }
+
+    Super+Ctrl+Shift+R { switch-preset-window-height; }
+    Super+Ctrl+R       { reset-window-height; }
+
+    // Fills the screen but respects gaps and the DMS bar.
+    // Script re-centers afterwards so the full column fills the screen exactly.
+    Super+F { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "maximize"; }
+    // True fullscreen: covers the bar and ignores gaps. For video and games.
+    Super+Shift+F { fullscreen-window; }
+    // Edge-to-edge maximize (no gaps), like double-clicking a titlebar.
+    Super+M { maximize-window-to-edges; }
+
+    Super+C { center-column; }
+
+    // Finer adjustments; the neighbour takes up the rest (see above).
+    Super+Minus { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "-10"; }
+    Super+Equal { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "+10"; }
+    Super+Shift+Minus { set-window-height "-10%"; }
+    Super+Shift+Equal { set-window-height "+10%"; }
+
+    // ── Floating ──
+    Super+Shift+Space { toggle-window-floating; }
+    Super+Ctrl+Space  { switch-focus-between-floating-and-tiling; }
+
+    // ── Screenshots ──
+    // Interactive picker: drag a region, or press Space to grab a window.
+    // Saves to the path in cfg/misc.kdl and copies to the clipboard.
+    Super+S       { screenshot; }
+    Super+Shift+S { screenshot-screen; }
+    Super+Ctrl+S  { screenshot-window; }
+
+    // ── DMS shell ──
+    // Verified against DankMaterialShell 1.4.6's IPC surface.
+    Super+Escape  hotkey-overlay-title="Lock Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Super+X       hotkey-overlay-title="Power Menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Super+V       hotkey-overlay-title="Clipboard History" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Super+Shift+N hotkey-overlay-title="Notifications" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+
+    // ── Media / volume / brightness keys ──
+    // Routed through DMS so its on-screen OSD appears. allow-when-locked
+    // lets you adjust volume and brightness from the lock screen.
+    // The empty "" is the device argument — DMS then picks the default
+    // sink / the preferred backlight (backlight:intel_backlight here).
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute        allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
+
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+
+    XF86AudioPlay  allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPause allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioNext  allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioPrev  allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+
+    // ── Session ──
+    // Escape hatch: if an app grabs all your shortcuts, this releases them.
+    // allow-inhibiting=false means it always works.
+    Super+Ctrl+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // Blanks the screen; any input wakes it.
+    Super+Shift+P { power-off-monitors; }
+
+    // Both show a confirmation dialog first.
+    Super+Shift+Q { quit; }
+    Ctrl+Alt+Delete { quit; }
+}

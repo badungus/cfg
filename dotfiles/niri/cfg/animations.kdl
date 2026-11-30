@@ -1,0 +1,97 @@
+// ─── Animations ─────────────────────────────────────────────────
+// Tuned near-instant: nothing here is something you wait on.
+// Scrolling uses stiff, critically damped springs (snappy, zero wobble);
+// window open/close keep their GLSL pop, just over a much shorter time.
+//
+// Bezier cheat-sheet (x1 y1 x2 y2), y > 1 means overshoot:
+//   0.05 0.9 0.1 1.05   fast start, tiny settle
+//   0.34 1.56 0.64 1    easeOutBack: noticeable pop
+//   0.4 0.0 1.0 1.0     ease-in: good for things leaving
+animations {
+    // slowdown 1.0   // >1 slower, <1 faster, for everything at once
+
+    // ── Scrolling ──
+    // Stiffness roughly doubled vs. the defaults. damping-ratio 1.0 is
+    // critically damped: fastest possible stop with no overshoot.
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1600 epsilon=0.0001
+    }
+
+    // This one carries the full-screen-width column scroll, so it is the
+    // animation you will see most often. Keep it stiff.
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1500 epsilon=0.0001
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=1300 epsilon=0.0001
+    }
+
+    // ── Window motion ──
+    // Critically damped springs instead of the overshooting bezier:
+    // no wobble at the end, and they retarget smoothly when you press
+    // resize/move again mid-animation instead of restarting the curve.
+    // Movement is softer than resize on purpose: when a column changes
+    // width, the resize lands first and the windows glide into place after.
+    window-movement {
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=1700 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.7 stiffness=1200 epsilon=0.001
+    }
+
+    screenshot-ui-open {
+        duration-ms 100
+        curve "ease-out-quad"
+    }
+
+    // Open: pops from 92% past 100% and settles. Fades in.
+    // Starts closer to 1.0 than a slow animation would, so the short
+    // duration still reads as a pop rather than a jump.
+    window-open {
+        duration-ms 130
+        curve "cubic-bezier" 0.34 1.56 0.64 1
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                // niri_progress follows the curve, including overshoot (>1).
+                float scale = mix(0.92, 1.0, niri_progress);
+                vec3 coords = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+
+                if (coords.x < 0.0 || coords.x > 1.0 || coords.y < 0.0 || coords.y > 1.0)
+                    return vec4(0.0);
+
+                vec3 coords_tex = niri_geo_to_tex * coords;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+
+                // Fade finishes early so the pop happens on a solid window.
+                float alpha = clamp(niri_clamped_progress * 2.0, 0.0, 1.0);
+                return color * alpha;
+            }
+        "
+    }
+
+    // Close: accelerates away, shrinking to 94% while fading out.
+    window-close {
+        duration-ms 90
+        curve "cubic-bezier" 0.4 0.0 1.0 1.0
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float p = niri_clamped_progress;
+                float scale = mix(1.0, 0.94, p);
+                vec3 coords = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+
+                if (coords.x < 0.0 || coords.x > 1.0 || coords.y < 0.0 || coords.y > 1.0)
+                    return vec4(0.0);
+
+                vec3 coords_tex = niri_geo_to_tex * coords;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * (1.0 - p);
+            }
+        "
+    }
+}

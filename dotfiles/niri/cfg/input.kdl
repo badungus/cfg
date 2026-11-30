@@ -1,0 +1,54 @@
+// ─── Input ──────────────────────────────────────────────────────
+input {
+    keyboard {
+        xkb {
+            // Two layouts: US first (default), Swiss German second.
+            // Alt+Shift cycles between them — handled by xkb itself, which
+            // is why there is deliberately NO `switch-layout` bind in
+            // cfg/binds.kdl. Binding both would switch twice per press.
+            layout "us,ch"
+
+            // caps:escape        Caps Lock acts as Escape (for nvim).
+            // grp:alt_shift_toggle   Alt+Shift cycles us <-> ch.
+            options "caps:escape,grp:alt_shift_toggle"
+        }
+        repeat-delay 250
+        repeat-rate 40
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwt                          // ignore the pad while typing
+        natural-scroll               // content follows your fingers
+        click-method "button-areas"  // right-click = bottom-right corner
+        accel-profile "adaptive"
+        scroll-factor 0.6
+    }
+
+    mouse {
+        accel-profile "flat"
+    }
+
+    // Hovering a window focuses it, but never scrolls the view on its own.
+    // Matters mainly for vertically-split columns and floating windows,
+    // since with full-width columns there is usually only one window on screen.
+    focus-follows-mouse max-scroll-amount="0%"
+
+    // Deliberately NOT set:
+    //   warp-mouse-to-focus          cursor teleporting on keyboard focus
+    //   workspace-auto-back-and-forth  re-pressing Super+N jumping back
+}
+
+cursor {
+    hide-when-typing
+    hide-after-inactive-ms 3000
+}
+
+gestures {
+    // Off: shoving the pointer into a corner won't open the overview.
+    // The four-finger touchpad swipe up still opens it (always on in niri).
+    hot-corners {
+        off
+    }
+}

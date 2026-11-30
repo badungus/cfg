@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "cavaVisualizer": {
+      "repo": "https://github.com/ernestowgg/cava-visualizer",
+      "commit": "2d08bef95bc7cd170ad5730a27791c9af6d80a52"
+    },
+    "dankDesktopWeather": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankDesktopWeather",
+      "commit": "7a964dad725964550734e43dbbcf88c72829d847"
+    },
+    "wallpaperCarousel": {
+      "repo": "https://github.com/motor-dev/wallpaperCarousel",
+      "commit": "0ed803b40736359d3b32aa9cd3aaf342b3695759"
+    }
+  }
+}

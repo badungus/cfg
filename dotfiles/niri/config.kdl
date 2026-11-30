@@ -1,0 +1,37 @@
+// ┌─────────────────────────────────────────────────────────────┐
+// │  niri — one window per screen, DMS-themed                   │
+// └─────────────────────────────────────────────────────────────┘
+//
+// Entry point. Everything lives in ./cfg/ and ./dms/ and is pulled in below.
+// Paths are relative to this file. Sections MERGE across includes; later
+// includes override conflicting properties set earlier.
+//
+// Validate after editing:  niri validate
+// niri hot-reloads this file and every included file on save.
+
+include "cfg/input.kdl"
+include "cfg/layout.kdl"
+include "cfg/animations.kdl"
+include "cfg/window-rules.kdl"
+include "cfg/misc.kdl"
+include "cfg/binds.kdl"
+
+// ─── DankMaterialShell ──────────────────────────────────────────
+// Kept LAST so DMS wins on colors. Change your accent/wallpaper in DMS
+// and niri's focus ring, tab indicator and insert hint follow automatically.
+include "dms/colors.kdl"     // colors only — merges over cfg/layout.kdl
+include "dms/alttab.kdl"     // recent-windows (alt-tab) highlight radius
+include "dms/wpblur.kdl"     // puts the blurred wallpaper in the backdrop
+include "dms/binds.kdl"      // Super+Space spotlight, Super+T terminal
+
+// NOT included on purpose:
+//   dms/layout.kdl   forces gaps 4 + corner-radius 12 + border on,
+//                    which would stomp the gaps 8 / radius 8 set in
+//                    cfg/layout.kdl and cfg/window-rules.kdl.
+//   dms/outputs.kdl, dms/windowrules.kdl, dms/cursor.kdl  — all empty.
+//
+// Monitors: single built-in eDP-1 (2240x1400 @ 60Hz, scale 1.5). niri's
+// defaults are already correct for it, so there is no outputs file. Run
+// `niri msg outputs` and add cfg/outputs.kdl if you plug in an external.
+
+include "dms/cursor.kdl"

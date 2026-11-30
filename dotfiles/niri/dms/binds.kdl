@@ -1,0 +1,5 @@
+binds {
+    Mod+Y repeat=false { spawn "dms" "ipc" "wallpaperCarousel" "toggle"; }
+    Super+space hotkey-overlay-title="App Launcher: Toggle" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Super+T { spawn "kitty"; }
+}

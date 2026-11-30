@@ -1,0 +1,79 @@
+// ─── Window rules ───────────────────────────────────────────────
+// Rules apply top to bottom; later matching rules override earlier ones.
+
+// Rounded corners for everything.
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+// NOTE: there is deliberately no `match is-active=false { opacity 0.94 }`
+// rule. Dimming unfocused windows mostly just washed out the other half
+// of a vertically-split column, and with full-width columns you rarely
+// see two windows at once anyway.
+
+// WezTerm initial-configure workaround (from niri's default config).
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Utility apps and dialogs float, centered.
+window-rule {
+    match app-id=r#"^(pavucontrol|org\.pulseaudio\.pavucontrol|com\.saivert\.pwvucontrol)$"#
+    match app-id=r#"^(nm-connection-editor|blueman-manager|\.blueman-manager-wrapped)$"#
+    match app-id=r#"^(org\.gnome\.Calculator|qalculate-gtk|xdg-desktop-portal-gtk)$"#
+    match title=r#"^(Open File|Save File|Save As|Open Folder|File Upload).*"#
+    open-floating true
+    default-column-width { proportion 0.4; }
+    default-window-height { proportion 0.55; }
+}
+
+// Picture-in-Picture: small, floating, bottom-right.
+window-rule {
+    match title="^Picture-in-Picture$"
+    open-floating true
+    default-column-width { fixed 480; }
+    default-window-height { fixed 270; }
+    default-floating-position x=32 y=32 relative-to="bottom-right"
+}
+
+// Steam toast notifications.
+window-rule {
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    open-focused false
+    default-floating-position x=12 y=12 relative-to="bottom-right"
+}
+
+// Floating windows get a stronger shadow so they lift off the tiles.
+window-rule {
+    match is-floating=true
+    shadow {
+        softness 32
+        spread 2
+        offset x=0 y=10
+        color "#00000090"
+    }
+}
+
+// Red ring while a window is being screencast.
+// Stays colorful on purpose: you should notice when you're being recorded.
+window-rule {
+    match is-window-cast-target=true
+    focus-ring {
+        active-color "#f38ba8"
+        inactive-color "#f38ba880"
+    }
+    shadow {
+        color "#f38ba850"
+    }
+}
+
+// Keep password managers out of screenshots and screencasts.
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    match app-id=r#"^(Bitwarden|1Password)$"#
+    block-out-from "screen-capture"
+}

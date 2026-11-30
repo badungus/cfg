@@ -1,0 +1,20 @@
+// ─── Misc ───────────────────────────────────────────────────────
+// Ask apps to draw no titlebars; niri's focus ring marks the active window.
+prefer-no-csd
+
+hotkey-overlay {
+    // Don't pop the cheat-sheet on every login. Super+Slash shows it.
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+environment {
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    QT_QPA_PLATFORM "wayland"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+}
+
+// DMS is started by systemd (dms.service), so it needs no spawn-at-startup.
+// Add your own here if you want anything else at login, e.g.:
+// spawn-at-startup "some-program"
