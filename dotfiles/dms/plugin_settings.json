@@ -1,5 +1,8 @@
 {
   "wallpaperCarousel": {
     "enabled": true
+  },
+  "desktopBarWidget": {
+    "enabled": true
   }
 }

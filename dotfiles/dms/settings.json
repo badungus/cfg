@@ -305,12 +305,12 @@
     {
       "id": "default",
       "name": "Main Bar",
-      "enabled": true,
-      "position": 2,
+      "enabled": false,
+      "position": 0,
       "screenPreferences": [
         "all"
       ],
-      "showOnLastDisplay": true,
+      "showOnLastDisplay": false,
       "leftWidgets": [
         {
           "id": "launcherButton",
@@ -385,7 +385,7 @@
       "fontScale": 1,
       "iconScale": 1,
       "autoHide": true,
-      "autoHideDelay": 250,
+      "autoHideDelay": 0,
       "showOnWindowsOpen": false,
       "openOnOverview": false,
       "visible": true,
@@ -402,42 +402,16 @@
       "clickThrough": false,
       "followInterfaceStyle": true,
       "widgetFollowInterfaceStyle": true,
-      "island": false,
       "dot": false,
-      "islandNotch": false
+      "islandNotch": false,
+      "island": false,
+      "hideOnLastDisplay": false,
+      "hoverPopouts": true,
+      "hoverPopoutDelay": 0,
+      "autoHideStrict": true
     }
   ],
   "desktopWidgetInstances": [
-    {
-      "id": "dw_1794668824864_r00wrnibg",
-      "widgetType": "systemMonitor",
-      "name": "System Monitor",
-      "enabled": true,
-      "config": {
-        "showHeader": false,
-        "transparency": 0,
-        "colorMode": "custom",
-        "customColor": "#ffffff",
-        "showCpu": true,
-        "showCpuGraph": true,
-        "showCpuTemp": true,
-        "showGpuTemp": true,
-        "gpuPciId": "",
-        "showMemory": true,
-        "showMemoryGraph": true,
-        "showNetwork": true,
-        "showNetworkGraph": true,
-        "showDisk": true,
-        "showTopProcesses": false,
-        "topProcessCount": 3,
-        "topProcessSortBy": "cpu",
-        "layoutMode": "list",
-        "graphInterval": 60,
-        "displayPreferences": [
-          "all"
-        ]
-      }
-    },
     {
       "id": "dw_1794668962592_fz8uot5zg",
       "widgetType": "desktopClock",
@@ -462,39 +436,53 @@
       }
     },
     {
-      "id": "dw_1794669193689_478wzsir2",
-      "widgetType": "dankDesktopWeather",
-      "name": "Dank Desktop Weather",
+      "id": "dw_1796228016282_y6t3mw5xb",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
       "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
         ],
-        "viewMode": "forecast",
-        "colorMode": "secondary",
-        "backgroundOpacity": 0,
-        "showPressure": false,
-        "forecastDays": 4,
-        "hourlyCount": 10,
-        "showHourlyForecast": true
+        "widgetId": "battery"
       }
     },
     {
-      "id": "dw_1794669861460_ahnegjtyx",
-      "widgetType": "cavaVisualizer",
-      "name": "Cava Visualizer",
+      "id": "dw_1796228050326_stzs0go69",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
       "enabled": true,
       "config": {
-        "displayPreferences": [],
-        "barCount": 35,
-        "vizMode": "bars",
-        "barSpacing": 10,
-        "barWidth": 32,
-        "sensitivity": 133,
-        "silenceTimeout": 10,
-        "bgOpacity": 0,
-        "opacity": 51,
-        "colorChoice": "secondary"
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "keyboard_layout_name"
+      }
+    },
+    {
+      "id": "dw_1796228148980_8xbjm1t6s",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "powerMenuButton"
+      }
+    },
+    {
+      "id": "dw_1796228660807_7w02ryemp",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "controlCenterButton",
+        "opacity": 0,
+        "cornerRadius": 0
       }
     }
   ],
