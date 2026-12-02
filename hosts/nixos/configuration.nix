@@ -126,7 +126,7 @@ programs.niri.enable = true;
 
   programs.chromium = {
     enable = true;
-    extensions = ["dbepggeogbaibhgnhhndojpepiihcmeb"];
+    extensions = ["dbepggeogbaibhgnhhndojpepiihcmeb" "dhdgffkkebhmkfjojejmpbldmpobfkfo"];
   };
 
 programs.steam = {
