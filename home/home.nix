@@ -33,5 +33,12 @@ in
       "DankMaterialShell".source = link "dms";
     };
 
+  # DMS session state (desktop widget positions, wallpaper, …). The whole folder
+  # is linked, not just session.json: DMS saves with atomic writes (temp file +
+  # rename), which would replace a symlinked file with a regular one. Only
+  # session.json is tracked; the rest (pam, wellbeing, notepad, app usage) is
+  # git-ignored.
+  home.file.".local/state/dms".source = link "dms-state";
+
   programs.home-manager.enable = true;
 }

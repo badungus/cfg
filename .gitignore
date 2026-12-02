@@ -10,3 +10,6 @@ dotfiles/dms/plugins/*
 !dotfiles/dms/plugins/desktopBarWidget/
 dotfiles/dms/.changelog-*
 dotfiles/dms/.firstlaunch
+# DMS state folder: only session.json (widget positions etc.) is tracked
+dotfiles/dms-state/*
+!dotfiles/dms-state/session.json

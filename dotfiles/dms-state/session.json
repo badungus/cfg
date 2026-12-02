@@ -1,0 +1,163 @@
+{
+  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-9orjqw.jpg",
+  "weatherLocation": "Solothurn",
+  "weatherCoordinates": "47.3187400,7.6698284",
+  "desktopWidgetInstancePositions": {
+    "dw_1794668962592_fz8uot5zg": {
+      "eDP-1": {
+        "x": 0,
+        "y": 24,
+        "anchorX": "center",
+        "width": 240,
+        "height": 120
+      }
+    },
+    "dw_1796228016282_y6t3mw5xb": {
+      "eDP-1": {
+        "x": 24,
+        "y": 88,
+        "width": 121,
+        "height": 52,
+        "anchorX": "end"
+      }
+    },
+    "dw_1796228050326_stzs0go69": {
+      "eDP-1": {
+        "x": 24,
+        "y": 152,
+        "width": 267,
+        "height": 52,
+        "anchorX": "end"
+      }
+    },
+    "dw_1796228148980_8xbjm1t6s": {
+      "eDP-1": {
+        "x": 24,
+        "y": 24,
+        "width": 60,
+        "height": 52,
+        "anchorX": "end",
+        "anchorY": "end"
+      }
+    },
+    "dw_1796228660807_7w02ryemp": {
+      "eDP-1": {
+        "x": 24,
+        "y": 24,
+        "width": 140,
+        "height": 52,
+        "anchorX": "end"
+      }
+    },
+    "dw_1796229972115_i9b46flib": {
+      "eDP-1": {
+        "x": 24,
+        "y": 88,
+        "width": 137,
+        "height": 52
+      }
+    },
+    "dw_1796230939322_e4k3v2fam": {
+      "eDP-1": {
+        "x": 24,
+        "y": 24,
+        "width": 56,
+        "height": 52
+      }
+    },
+    "dw_1796230939323_u6300vucx": {
+      "eDP-1": {
+        "x": 92,
+        "y": 24,
+        "width": 232,
+        "height": 52
+      }
+    },
+    "dw_1796230939325_u95pv0fls": {
+      "eDP-1": {
+        "x": 176,
+        "y": 24,
+        "width": 64,
+        "height": 52,
+        "anchorX": "end"
+      }
+    },
+    "dw_1796230939328_bjtfee7sf": {
+      "eDP-1": {
+        "x": 24,
+        "y": 152,
+        "width": 122,
+        "height": 52
+      }
+    },
+    "dw_1796230939331_th4ghw0cw": {
+      "eDP-1": {
+        "x": 0,
+        "y": 156,
+        "width": 112,
+        "height": 52,
+        "anchorX": "center"
+      }
+    },
+    "dw_1796230939332_gffelz8o4": {
+      "eDP-1": {
+        "x": 0,
+        "y": 24,
+        "width": 360,
+        "height": 52,
+        "anchorX": "center",
+        "anchorY": "end"
+      }
+    }
+  },
+  "lockScreenAutoPositions": {
+    "eDP-1": {
+      "width": 1493,
+      "height": 933,
+      "positions": {
+        "lock_clock": {
+          "x": 48,
+          "y": 361.5
+        }
+      }
+    }
+  },
+  "wallpaperPathLight": "/home/badungus/Pictures/Wallpapers/wallhaven-vp2wp5.jpg",
+  "wallpaperPathDark": "/home/badungus/Pictures/Wallpapers/wallhaven-vp2wp5.jpg",
+  "themeModeAutoMode": "location",
+  "dockPins": {
+    "dock": []
+  },
+  "recentColors": [
+    "#ffffff",
+    "#ff0000"
+  ],
+  "showThirdPartyPlugins": true,
+  "pluginBrowserInstalledFirst": true,
+  "lastPlayerIdentity": "Brave",
+  "desktopWidgetGridSettings": {
+    "eDP-1": {
+      "size": 10
+    }
+  },
+  "launcherLastMode": "apps",
+  "launcherQueryHistory": [
+    "l",
+    "u",
+    "yazi",
+    "dux",
+    "xourna",
+    "xournal",
+    "pdf",
+    "steam",
+    "oku",
+    "sy",
+    "yaz",
+    "wallpaper",
+    "kitt",
+    "alac",
+    "`"
+  ],
+  "appDrawerLastMode": "all",
+  "configVersion": 7
+}
