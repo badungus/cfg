@@ -61,9 +61,10 @@ DesktopPluginComponent {
 
     // ---- Background ----
     readonly property string bgStyle: opt("backgroundStyle", "bar") // bar | custom | none
-    readonly property bool customBg: bgStyle === "custom"
+    readonly property bool customBg: bgStyle === "custom" // custom color + padding
     readonly property real pillPadding: Math.max(0, opt("pillPadding", 6))
-    readonly property real padding: customBg ? pillPadding : 6
+    // Extra space between pill and background edge: only in custom style (bar style matches the bar pill).
+    readonly property real padding: customBg ? pillPadding : 0
     readonly property real cornerRadiusSetting: opt("cornerRadius", -1)
     readonly property real borderWidth: Math.max(0, opt("borderWidth", 0))
     readonly property real borderOpacity: opt("borderOpacity", 100) / 100
@@ -124,8 +125,9 @@ DesktopPluginComponent {
         widgetExpansion: "popout-none",
         clickThrough: false,
         fontScale: nativeFontScale,
-        // "bar" style uses the widget's own pill; custom/none hide it (custom draws our own below).
-        noBackground: bgStyle !== "bar",
+        // The pill's own background is always hidden; the plugin draws it (so corner radius etc. work
+        // in every style). "bar" style uses the bar's pill color.
+        noBackground: true,
         // Pill fill alpha comes from barWidgetTransparency(); override it so the background fades
         // independently of icons/text. Unset => follow the bar's own style.
         widgetFollowInterfaceStyle: hasOpacity ? false : (baseBarConfig.widgetFollowInterfaceStyle ?? true),
@@ -138,8 +140,10 @@ DesktopPluginComponent {
     readonly property real widgetOpacity: opt("iconOpacity", 100) / 100
 
     // Residual transform scale (≈1, or <1 when the box is narrower than the pill) — no upscaling blur.
-    readonly property real pillW: Math.max(1, widgetHost.item?.width ?? widgetHost.width)
-    readonly property real pillH: Math.max(1, widgetHost.item?.height ?? widgetHost.height)
+    // Visible pill size: bar widgets are barThickness tall but draw their pill (widgetThickness
+    // tall) centered inside, exposed as visualWidth/visualHeight. Size everything to that.
+    readonly property real pillW: Math.max(1, widgetHost.item?.visualWidth || widgetHost.item?.width || widgetHost.width)
+    readonly property real pillH: Math.max(1, widgetHost.item?.visualHeight || widgetHost.item?.height || widgetHost.height)
     readonly property real fitScale: Math.max(0.1, Math.min(1, (root.width - padding * 2) / pillW, (root.height - padding * 2) / pillH))
 
     // ---- Popup placement / size settings ----
@@ -324,7 +328,10 @@ DesktopPluginComponent {
     // the widget is hovered again, it reopens... Disable that layer while hover-opened from here.
     Binding {
         target: root.trackedPopout
-        when: root.trackedPopout !== null && root.trackedPopout.hoverDismissEnabled !== false
+        // Stay off while the popout is closing too (closing clears hoverDismissEnabled; restoring the
+        // layer mid-animation covered the next widget and made its popout close/reopen). Only a
+        // click-pin of a still-open popout turns it back on; trackedPopout is cleared on popoutClosed.
+        when: root.trackedPopout !== null && (root.trackedPopout.hoverDismissEnabled !== false || !root.trackedPopout.shouldBeVisible)
         property: "backgroundInteractive"
         value: false
         restoreMode: Binding.RestoreBindingOrValue
@@ -356,12 +363,17 @@ DesktopPluginComponent {
                 return;
             const name = p.screen?.name ?? root.screen.name;
             const trig = PopoutManager.currentPopoutTriggers?.[name];
-            if (PopoutManager.currentPopoutsByScreen?.[name] !== p || (root.openedTrigger !== undefined && trig !== root.openedTrigger))
+            // Only when this same popout is now shown for a different trigger. (When a different
+            // popout becomes active ours closes and popoutClosed releases; releasing here instead
+            // fired mid-handoff — closing the previous popout emits popoutChanged before ours is
+            // registered — and re-enabled the full-screen layer on the popout being opened.)
+            if (PopoutManager.currentPopoutsByScreen?.[name] === p && root.openedTrigger !== undefined && trig !== root.openedTrigger)
                 root.releaseSizeOverride();
         }
     }
 
     Component.onDestruction: releaseSizeOverride()
+
 
     // ---- Hover to open ----
     // Copy of DBarHoverController._hoverSpecs (DMS 2.1.2).
@@ -769,20 +781,34 @@ DesktopPluginComponent {
     onResetRequestedChanged: if (resetRequested) Qt.callLater(resetToDefaults)
 
     // ---- Visuals ----
-    // Custom background, drawn tightly around the (scaled) pill.
+    // Background, drawn tightly around the (scaled) pill. Bar style = bar pill color; custom = own color.
     Item {
         id: customBgItem
-        visible: root.customBg
+        visible: root.bgStyle !== "none"
         anchors.centerIn: parent
-        width: Math.min(root.width, root.pillW * root.fitScale + root.pillPadding * 2)
-        height: Math.min(root.height, root.pillH * root.fitScale + root.pillPadding * 2)
-        readonly property real r: root.cornerRadiusSetting < 0 ? height / 2 : Math.min(root.cornerRadiusSetting, height / 2, width / 2)
+        width: Math.min(root.width, root.pillW * root.fitScale + root.padding * 2)
+        height: Math.min(root.height, root.pillH * root.fitScale + root.padding * 2)
+        // -1 = same rounding as the bar's pills; otherwise px, capped at half the shorter side.
+        readonly property real themeR: BarMetrics.pillRadius(root.cross, BarMetrics.widgetStyle(root.desktopConfig)) * root.fitScale
+        readonly property real r: Math.min(root.cornerRadiusSetting < 0 ? themeR : root.cornerRadiusSetting, height / 2, width / 2)
 
         Rectangle {
             anchors.fill: parent
             radius: customBgItem.r
-            color: root.bgColor
-            opacity: root.pillOpacity
+            color: root.customBg ? root.bgColor : BarMetrics.widgetFill(root.desktopConfig)
+            opacity: root.customBg ? root.pillOpacity : 1 // bar color already carries the opacity
+        }
+        // Hover highlight (the pill's own one is disabled along with its background).
+        Rectangle {
+            anchors.fill: parent
+            radius: customBgItem.r
+            color: Theme.surfaceText
+            opacity: hover.hovered ? 0.08 : 0
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 120
+                }
+            }
         }
         Rectangle {
             anchors.fill: parent

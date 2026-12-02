@@ -117,7 +117,7 @@ PluginSettings {
     SelectionSetting {
         settingKey: "backgroundStyle"
         label: "Background style"
-        description: "Bar pill = same look as the bar. Custom = your radius/color/border below. None = icons only"
+        description: "Bar pill = bar color. Custom = your own color and padding. None = icons only. Radius and border work in both"
         defaultValue: root.def("backgroundStyle", "bar")
         options: [
             { label: "Bar pill", value: "bar" },
@@ -146,8 +146,8 @@ PluginSettings {
 
     SliderSetting {
         settingKey: "cornerRadius"
-        label: "Corner radius (px, custom style)"
-        description: "-1 = fully round"
+        label: "Corner radius (px)"
+        description: "-1 = same rounding as the bar. Large values become fully round"
         defaultValue: root.def("cornerRadius", -1)
         minimum: -1
         maximum: 60
@@ -179,7 +179,7 @@ PluginSettings {
 
     SliderSetting {
         settingKey: "borderWidth"
-        label: "Border width (px, custom style)"
+        label: "Border width (px)"
         defaultValue: root.def("borderWidth", 0)
         minimum: 0
         maximum: 10
