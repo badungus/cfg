@@ -3,6 +3,11 @@
 -- Changes here need `sudo nixos-rebuild switch`; editing this file alone
 -- does not affect a running/new nvim until then.
 
+-- Clipboard ------------------------------------------------------------------
+-- y / d / c / p use the system clipboard (the one Ctrl+C / Ctrl+V use), via
+-- wl-copy / wl-paste from wl-clipboard (environment.systemPackages).
+vim.opt.clipboard = "unnamedplus"
+
 -- Transparent background ---------------------------------------------------
 -- kitty's own background (background_opacity 0.85) shows through, matching
 -- the other terminals. Re-applied after every :colorscheme change.
