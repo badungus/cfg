@@ -484,6 +484,91 @@
         "opacity": 0,
         "cornerRadius": 0
       }
+    },
+    {
+      "id": "dw_1796229972115_i9b46flib",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "opacity": 50,
+        "widgetId": "cpuUsage"
+      }
+    },
+    {
+      "id": "dw_1796230939322_e4k3v2fam",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "launcherButton"
+      }
+    },
+    {
+      "id": "dw_1796230939323_u6300vucx",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "workspaceSwitcher"
+      }
+    },
+    {
+      "id": "dw_1796230939325_u95pv0fls",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "notificationButton"
+      }
+    },
+    {
+      "id": "dw_1796230939328_bjtfee7sf",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "memUsage"
+      }
+    },
+    {
+      "id": "dw_1796230939331_th4ghw0cw",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "weather"
+      }
+    },
+    {
+      "id": "dw_1796230939332_gffelz8o4",
+      "widgetType": "desktopBarWidget",
+      "name": "Desktop Bar Widget",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "widgetId": "music"
+      }
     }
   ],
   "desktopWidgetGroups": [],
