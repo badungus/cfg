@@ -1,0 +1,20 @@
+{
+    "id": "desktopBarWidget",
+    "name": "Desktop Bar Widget",
+    "description": "Place any DankBar widget on the desktop; hovering it opens the widget's full popout",
+    "version": "0.1.0",
+    "license": "MIT",
+    "author": "local",
+    "icon": "widgets",
+    "type": "desktop",
+    "capabilities": [
+        "desktop-widget"
+    ],
+    "component": "./DesktopBarWidget.qml",
+    "settings": "./DesktopBarWidgetSettings.qml",
+    "requires_dms": ">=2.1.0",
+    "permissions": [
+        "settings_read",
+        "settings_write"
+    ]
+}

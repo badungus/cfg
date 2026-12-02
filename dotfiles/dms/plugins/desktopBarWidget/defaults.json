@@ -1,0 +1,25 @@
+{
+  "_comment": "Defaults for every Desktop Bar Widget. A widget's own settings override these; keys a widget never changed follow this file. Saved changes apply live. backgroundStyle: bar | custom | none. opacity: background opacity 0-100, null = follow the bar's pill style. cornerRadius: px, -1 = fully round. backgroundColor/borderColor: theme | surface | surfaceHigh | primary | secondary | outline | custom (uses customColor / customBorderColor).",
+
+  "hoverOpen": true,
+  "hoverDelay": 150,
+
+  "backgroundStyle": "bar",
+  "opacity": 75,
+  "iconOpacity": 100,
+  "cornerRadius": 0,
+  "pillPadding": 6,
+  "backgroundColor": "theme",
+  "customColor": "#1e1e2e",
+  "borderWidth": 0,
+  "borderColor": "outline",
+  "customBorderColor": "#ffffff",
+  "borderOpacity": 100,
+
+  "popupPlacement": "auto",
+  "popupGap": 8,
+  "popupOffsetX": 0,
+  "popupOffsetY": 0,
+  "popupWidth": 100,
+  "popupHeight": 100
+}

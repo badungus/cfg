@@ -6,6 +6,7 @@ result-*
 *.backup*
 *.dmsbackup*
 __pycache__/
-dotfiles/dms/plugins/
+dotfiles/dms/plugins/*
+!dotfiles/dms/plugins/desktopBarWidget/
 dotfiles/dms/.changelog-*
 dotfiles/dms/.firstlaunch
