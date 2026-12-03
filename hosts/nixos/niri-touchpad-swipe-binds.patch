@@ -1,0 +1,122 @@
+diff -ru a/niri-config/src/binds.rs b/niri-config/src/binds.rs
+--- a/niri-config/src/binds.rs	2026-12-03 09:04:46.138118265 +0100
++++ b/niri-config/src/binds.rs	2026-12-03 09:04:46.232358023 +0100
+@@ -52,6 +52,8 @@
+     TouchpadScrollUp,
+     TouchpadScrollLeft,
+     TouchpadScrollRight,
++    TouchpadSwipeLeft,
++    TouchpadSwipeRight,
+ }
+ 
+ bitflags! {
+@@ -1000,6 +1002,10 @@
+             Trigger::TouchpadScrollLeft
+         } else if key.eq_ignore_ascii_case("TouchpadScrollRight") {
+             Trigger::TouchpadScrollRight
++        } else if key.eq_ignore_ascii_case("TouchpadSwipeLeft") {
++            Trigger::TouchpadSwipeLeft
++        } else if key.eq_ignore_ascii_case("TouchpadSwipeRight") {
++            Trigger::TouchpadSwipeRight
+         } else {
+             let mut keysym = keysym_from_name(key, KEYSYM_CASE_INSENSITIVE);
+             // The keyboard event handling code can receive either
+diff -ru a/src/input/mod.rs b/src/input/mod.rs
+--- a/src/input/mod.rs	2026-12-03 09:04:46.204115081 +0100
++++ b/src/input/mod.rs	2026-12-03 09:04:46.235172163 +0100
+@@ -3746,6 +3746,7 @@
+ 
+         if event.fingers() == 3 {
+             self.niri.gesture_swipe_3f_cumulative = Some((0., 0.));
++            self.niri.gesture_swipe_3f_bound = false;
+ 
+             // We handled this event.
+             return;
+@@ -3802,6 +3803,11 @@
+ 
+         let is_overview_open = self.niri.layout.is_overview_open();
+ 
++        // This swipe already ran a TouchpadSwipe bind: swallow the rest of it.
++        if self.niri.gesture_swipe_3f_bound {
++            return;
++        }
++
+         if let Some((cx, cy)) = &mut self.niri.gesture_swipe_3f_cumulative {
+             *cx += delta_x;
+             *cy += delta_y;
+@@ -3811,6 +3817,31 @@
+             if cx * cx + cy * cy >= 16. * 16. {
+                 self.niri.gesture_swipe_3f_cumulative = None;
+ 
++                // A horizontal swipe with a matching TouchpadSwipeLeft/Right bind runs that bind
++                // once instead of scrolling the view. Like the TouchpadScroll binds, the
++                // direction follows the natural-scroll setting. Not in the overview.
++                if cx.abs() > cy.abs() && !is_overview_open {
++                    let trigger = if cx > 0. {
++                        Trigger::TouchpadSwipeRight
++                    } else {
++                        Trigger::TouchpadSwipeLeft
++                    };
++                    let mod_key = self.backend.mod_key(&self.niri.config.borrow());
++                    let mods = self.niri.seat.get_keyboard().unwrap().modifier_state();
++                    let modifiers = modifiers_from_state(mods);
++                    let config = self.niri.config.borrow();
++                    let bindings =
++                        make_binds_iter(&config, &mut self.niri.window_mru_ui, modifiers);
++                    let bind = find_configured_bind(bindings, mod_key, trigger, mods);
++                    drop(config);
++
++                    if let Some(bind) = bind {
++                        self.niri.gesture_swipe_3f_bound = true;
++                        self.handle_bind(bind);
++                        return;
++                    }
++                }
++
+                 if let Some(output) = self.niri.output_under_cursor() {
+                     if cx.abs() > cy.abs() {
+                         let output_ws = if is_overview_open {
+@@ -3898,6 +3929,11 @@
+     fn on_gesture_swipe_end<I: InputBackend>(&mut self, event: I::GestureSwipeEndEvent) {
+         self.niri.gesture_swipe_3f_cumulative = None;
+ 
++        // The swipe ran a TouchpadSwipe bind; there is no gesture to end.
++        if std::mem::take(&mut self.niri.gesture_swipe_3f_bound) {
++            return;
++        }
++
+         let mut handled = false;
+         let res = self.niri.layout.workspace_switch_gesture_end(Some(true));
+         if let Some(output) = res {
+diff -ru a/src/niri.rs b/src/niri.rs
+--- a/src/niri.rs	2026-12-03 09:04:46.185681312 +0100
++++ b/src/niri.rs	2026-12-03 09:04:46.233665212 +0100
+@@ -370,6 +370,8 @@
+     pub pointer_inside_hot_corner: bool,
+     pub tablet_cursor_location: Option<Point<f64, Logical>>,
+     pub gesture_swipe_3f_cumulative: Option<(f64, f64)>,
++    /// The current three-finger swipe ran a TouchpadSwipe bind; swallow the rest of it.
++    pub gesture_swipe_3f_bound: bool,
+     pub overview_scroll_swipe_gesture: ScrollSwipeGesture,
+     pub vertical_wheel_tracker: ScrollTracker,
+     pub horizontal_wheel_tracker: ScrollTracker,
+@@ -2581,6 +2583,7 @@
+             pointer_inside_hot_corner: false,
+             tablet_cursor_location: None,
+             gesture_swipe_3f_cumulative: None,
++            gesture_swipe_3f_bound: false,
+             overview_scroll_swipe_gesture: ScrollSwipeGesture::new(),
+             vertical_wheel_tracker: ScrollTracker::new(120),
+             horizontal_wheel_tracker: ScrollTracker::new(120),
+diff -ru a/src/ui/hotkey_overlay.rs b/src/ui/hotkey_overlay.rs
+--- a/src/ui/hotkey_overlay.rs	2026-12-03 09:04:46.165319221 +0100
++++ b/src/ui/hotkey_overlay.rs	2026-12-03 09:04:46.232522749 +0100
+@@ -560,6 +560,8 @@
+         Trigger::TouchpadScrollUp => String::from("Touchpad Scroll Up"),
+         Trigger::TouchpadScrollLeft => String::from("Touchpad Scroll Left"),
+         Trigger::TouchpadScrollRight => String::from("Touchpad Scroll Right"),
++        Trigger::TouchpadSwipeLeft => String::from("Touchpad Swipe Left"),
++        Trigger::TouchpadSwipeRight => String::from("Touchpad Swipe Right"),
+     };
+     name.push_str(&pretty);
+ 

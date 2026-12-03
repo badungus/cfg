@@ -107,6 +107,12 @@ binds {
     // because one swipe sends many scroll events.
     Super+TouchpadScrollRight cooldown-ms=300 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-right"; }
     Super+TouchpadScrollLeft  cooldown-ms=300 { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-left"; }
+    // Three-finger sideways swipe = Super+H/L, one window per swipe.
+    // TouchpadSwipe* only exists in our patched niri (cfg repo,
+    // hosts/nixos/niri-swipe-binds.nix); stock niri rejects these lines.
+    // Direction follows natural-scroll, like the built-in swipe did.
+    TouchpadSwipeRight { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-right"; }
+    TouchpadSwipeLeft  { spawn "python3" "/home/badungus/.config/niri/scripts/fit-width.py" "focus-left"; }
 
     // ── Sizing ──
     // Cycles the presets in cfg/layout.kdl: 100% -> 50% -> 33% -> 100%.

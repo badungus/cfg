@@ -10,6 +10,8 @@ nixpkgs.config.allowUnfree = true;
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      # niri patched for TouchpadSwipeLeft/Right binds (see that file).
+      ./niri-swipe-binds.nix
     ];
 
 hardware.bluetooth = {
