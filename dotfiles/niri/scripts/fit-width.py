@@ -5,6 +5,10 @@ Usage: fit-width.py next|prev|+10|-10|focus-left|focus-right|
                     focus-first|focus-last|move-left|move-right|
                     maximize|close|ws-down|ws-up|ws=N
 
+The three-finger touchpad swipe is niri's own and can't be hooked: niri
+snaps it itself and doesn't report where the view ends up. Super + two-
+finger sideways scroll is bound to focus-left/right instead (binds.kdl).
+
 Whenever the focused column ends up at 100% (any mode, incl. maximize =
 Super+F), the script waits for the redraw and centers it. A centered
 full-width column fills the screen exactly, so no neighbour peeks in.
@@ -278,11 +282,11 @@ def main():
             ipc(CENTER)
         return
 
-    def fill(target, step):
+    def fill(target, step, frm):
         """Land on narrow `target` and make the screen it is on full.
 
-        `step` (+1/-1) is the side the rest of the screen lies on. The
-        focused column is never resized if it is 100%."""
+        `step` (+1/-1) is the side the rest of the screen lies on. `frm` is
+        the column we came from; it is never resized if it is 100%."""
         tid, tw = cols[target]
         for n in (2, 3):
             run = [target + step * k for k in range(n)]
@@ -291,7 +295,7 @@ def main():
                 ipc(focus_col(run[-1]), focus_col(target))   # just align
                 return
         beyond = target + step
-        if beyond not in cols or (beyond == c and cur > 1 - TOL):
+        if beyond not in cols or (beyond == frm and cols[frm][1] > 1 - TOL):
             # Nothing usable on that side: the target goes full width.
             ipc(width(1.0, tid))
             wait_for({tid: expected_px(1.0)})
@@ -302,7 +306,37 @@ def main():
             targets = {beyond: 1 - tw}             # free column: remainder
         else:
             targets = {target: 0.5, beyond: 0.5}   # conflict -> 50/50
-        apply(c, cols, targets, [c], sorted([target, beyond]),
+        apply(frm, cols, targets, [frm], sorted([target, beyond]),
+              expected_px, target)
+
+    def land(frm, target, focus_req):
+        """The Super+H/L rules: arrive on `target` coming from `frm`.
+
+        `focus_req` is the focus action to send."""
+        tid, tw = cols[target]
+        fw_ = cols[frm][1]
+        pre = [focus_req]
+        # Already fits: some run of 2-3 adjacent columns containing both
+        # sums to 100% (50|50, 33|67, 33|33|33 ...).
+        lo = min(frm, target)
+        runs = [list(range(a, a + n)) for n in (2, 3)
+                for a in range(lo - n + 2, lo + 1)]
+        fit_runs = [r for r in runs
+                    if frm in r and target in r and all(i in cols for i in r)
+                    and near(sum(cols[i][1] for i in r), 1)]
+        if tw > 1 - TOL:
+            ipc(*pre, CENTER)       # full window: fill the screen exactly
+            return
+        if fit_runs:
+            ipc(*pre)               # niri scrolls it into view itself
+            return
+        if fw_ > 1 - TOL:
+            # Leaving a full window: never resize it; fill the screen on
+            # the far side of the target instead.
+            fill(target, target - frm, frm)
+            return
+        targets = {frm: 0.5, target: 0.5}          # conflict -> 50/50
+        apply(frm, cols, targets, [frm], sorted([frm, target]),
               expected_px, target)
 
     def snapshot():
@@ -466,7 +500,7 @@ def main():
         if tw > 1 - TOL:
             ipc(focus_col(target), CENTER)
         else:
-            fill(target, step)
+            fill(target, step, c)
         return
 
     # ── Super+H / Super+L ──
@@ -477,29 +511,10 @@ def main():
         if target not in cols:
             ipc(focus)
             return
-        tid, tw = cols[target]
         # Landing via focus-right puts the target flush right, so the
         # column we came from is on its left (and vice versa).
-        save_state(tid, "left" if arg == "focus-right" else "right")
-        # Already fits: the target shares a screenful with us, i.e. some
-        # run of 2-3 adjacent columns containing both sums to 100%.
-        lo = min(c, target)
-        runs = [range(a, a + n) for n in (2, 3) for a in range(lo - n + 2, lo + 1)]
-        fits = any(c in r and target in r and all(i in cols for i in r)
-                   and near(sum(cols[i][1] for i in r), 1) for r in runs)
-        if tw > 1 - TOL:
-            ipc(focus, CENTER)      # full window: fill the screen exactly
-            return
-        if fits:
-            ipc(focus)
-            return
-        if cur > 1 - TOL:
-            # Leaving a full window: never resize it; fill the screen on
-            # the far side of the target instead.
-            fill(target, target - c)
-            return
-        targets = {c: 0.5, target: 0.5}            # conflict -> 50/50
-        apply(c, cols, targets, [c], sorted([c, target]), expected_px, target)
+        save_state(cols[target][0], "left" if arg == "focus-right" else "right")
+        land(c, target, focus)
         return
 
     # ── Super+R / Super+Minus / Super+Equal ──
