@@ -86,9 +86,9 @@ end
 
 if not base46.theme_tables[theme_name] or base46.theme_tables[theme_name].type ~= vim.o.background then
 	local builtin = vim.deepcopy(assert(base46.get_builtin_theme(theme_base)))
-	local harmonized = base46.theme_harmonize(builtin, "#942014", harmony)
+	local harmonized = base46.theme_harmonize(builtin, "#72735c", harmony)
 	if settings.matugenTemplateNeovimSetBackground ~= false then
-		harmonized = base46.theme_set_bg(harmonized, "#130d0b")
+		harmonized = base46.theme_set_bg(harmonized, "#0e0f09")
 	end
 
 	base46.theme_tables[theme_name] = harmonized
