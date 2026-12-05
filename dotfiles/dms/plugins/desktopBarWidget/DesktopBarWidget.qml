@@ -146,6 +146,19 @@ DesktopPluginComponent {
     readonly property real pillH: Math.max(1, widgetHost.item?.visualHeight || widgetHost.item?.height || widgetHost.height)
     readonly property real fitScale: Math.max(0.1, Math.min(1, (root.width - padding * 2) / pillW, (root.height - padding * 2) / pillH))
 
+    // Pin the visible pill to the edge the widget is anchored to (as saved by the desktop editor),
+    // instead of centering it in its box: a box with slack then still lines up with the screen
+    // edge and with its neighbours. start = left/top, end = right/bottom, center = centered.
+    readonly property var storedPos: SessionData.desktopWidgetInstancePositions?.[instanceId]?.[SettingsData.getScreenDisplayName(screen)] ?? null
+    readonly property real bgW: Math.min(root.width, root.pillW * root.fitScale + root.padding * 2)
+    readonly property real bgH: Math.min(root.height, root.pillH * root.fitScale + root.padding * 2)
+    function edgeShift(anchor, extent, size) {
+        const slack = (extent - size) / 2;
+        return anchor === "center" ? 0 : anchor === "end" ? slack : -slack;
+    }
+    readonly property real shiftX: edgeShift(storedPos?.anchorX ?? "start", root.width, bgW)
+    readonly property real shiftY: edgeShift(storedPos?.anchorY ?? "start", root.height, bgH)
+
     // ---- Popup placement / size settings ----
     // A popup box placed with the desktop editor always applies, even when using defaults.
     readonly property string popupPlacement: (pluginData.popupPlacement === "custom" && pluginData.popupCustomW !== undefined) ? "custom" : opt("popupPlacement", "auto")
@@ -786,8 +799,9 @@ DesktopPluginComponent {
         id: customBgItem
         visible: root.bgStyle !== "none"
         anchors.centerIn: parent
-        width: Math.min(root.width, root.pillW * root.fitScale + root.padding * 2)
-        height: Math.min(root.height, root.pillH * root.fitScale + root.padding * 2)
+        transform: Translate { x: root.shiftX; y: root.shiftY }
+        width: root.bgW
+        height: root.bgH
         // -1 = same rounding as the bar's pills; otherwise px, capped at half the shorter side.
         readonly property real themeR: BarMetrics.pillRadius(root.cross, BarMetrics.widgetStyle(root.desktopConfig)) * root.fitScale
         readonly property real r: Math.min(root.cornerRadiusSetting < 0 ? themeR : root.cornerRadiusSetting, height / 2, width / 2)
@@ -848,6 +862,7 @@ DesktopPluginComponent {
         SurfaceWidgetHost {
             id: widgetHost
             anchors.centerIn: parent
+            transform: Translate { x: root.shiftX; y: root.shiftY }
             scale: root.fitScale
             widgetId: root.widgetId
             widgetData: ({

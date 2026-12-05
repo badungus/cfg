@@ -1,5 +1,12 @@
 {
-  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-gjy86d.png",
+  "materialWallpapers": {
+    "": {
+      "shared": {
+        "preset": "garden",
+        "seed": "#d0bcff"
+      }
+    }
+  },
   "weatherLocation": "Solothurn",
   "weatherCoordinates": "47.3187400,7.6698284",
   "desktopWidgetInstancePositions": {
@@ -10,6 +17,13 @@
         "anchorX": "center",
         "width": 240,
         "height": 120
+      },
+      "DP-2": {
+        "x": 0,
+        "y": 33,
+        "anchorX": "center",
+        "width": 332,
+        "height": 166
       }
     },
     "dw_1796228016282_y6t3mw5xb": {
@@ -19,6 +33,13 @@
         "width": 121,
         "height": 52,
         "anchorX": "end"
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 122,
+        "width": 168,
+        "height": 72,
+        "anchorX": "end"
       }
     },
     "dw_1796228050326_stzs0go69": {
@@ -27,6 +48,13 @@
         "y": 152,
         "width": 267,
         "height": 52,
+        "anchorX": "end"
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 211,
+        "width": 370,
+        "height": 72,
         "anchorX": "end"
       }
     },
@@ -38,6 +66,14 @@
         "height": 52,
         "anchorX": "end",
         "anchorY": "end"
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 33,
+        "width": 83,
+        "height": 72,
+        "anchorX": "end",
+        "anchorY": "end"
       }
     },
     "dw_1796228660807_7w02ryemp": {
@@ -47,6 +83,13 @@
         "width": 140,
         "height": 52,
         "anchorX": "end"
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 33,
+        "width": 194,
+        "height": 72,
+        "anchorX": "end"
       }
     },
     "dw_1796229972115_i9b46flib": {
@@ -55,6 +98,12 @@
         "y": 88,
         "width": 137,
         "height": 52
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 122,
+        "width": 190,
+        "height": 72
       }
     },
     "dw_1796230939322_e4k3v2fam": {
@@ -63,6 +112,12 @@
         "y": 24,
         "width": 56,
         "height": 52
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 33,
+        "width": 78,
+        "height": 72
       }
     },
     "dw_1796230939323_u6300vucx": {
@@ -71,6 +126,12 @@
         "y": 24,
         "width": 232,
         "height": 52
+      },
+      "DP-2": {
+        "x": 128,
+        "y": 33,
+        "width": 321,
+        "height": 72
       }
     },
     "dw_1796230939325_u95pv0fls": {
@@ -80,6 +141,13 @@
         "width": 64,
         "height": 52,
         "anchorX": "end"
+      },
+      "DP-2": {
+        "x": 244,
+        "y": 33,
+        "width": 89,
+        "height": 72,
+        "anchorX": "end"
       }
     },
     "dw_1796230939328_bjtfee7sf": {
@@ -88,6 +156,12 @@
         "y": 152,
         "width": 122,
         "height": 52
+      },
+      "DP-2": {
+        "x": 33,
+        "y": 211,
+        "width": 169,
+        "height": 72
       }
     },
     "dw_1796230939331_th4ghw0cw": {
@@ -97,6 +171,13 @@
         "width": 112,
         "height": 52,
         "anchorX": "center"
+      },
+      "DP-2": {
+        "x": 0,
+        "y": 211,
+        "width": 155,
+        "height": 72,
+        "anchorX": "center"
       }
     },
     "dw_1796230939332_gffelz8o4": {
@@ -105,6 +186,14 @@
         "y": 24,
         "width": 360,
         "height": 52,
+        "anchorX": "center",
+        "anchorY": "end"
+      },
+      "DP-2": {
+        "x": 0,
+        "y": 33,
+        "width": 498,
+        "height": 72,
         "anchorX": "center",
         "anchorY": "end"
       }
@@ -129,6 +218,8 @@
     "dock": []
   },
   "recentColors": [
+    "#b7c6b3",
+    "#560eff",
     "#ffffff",
     "#ff0000"
   ],
@@ -142,14 +233,15 @@
   },
   "launcherLastMode": "apps",
   "launcherQueryHistory": [
+    "steam",
+    "dms",
+    "yazi",
     "l",
     "u",
-    "yazi",
     "dux",
     "xourna",
     "xournal",
     "pdf",
-    "steam",
     "oku",
     "sy",
     "yaz",
