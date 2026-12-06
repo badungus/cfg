@@ -54,6 +54,17 @@ vim.diagnostic.config({
 -- gl: full message in a popup   ]d / [d: next / previous diagnostic
 vim.keymap.set("n", "gl", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
+-- Yazi ---------------------------------------------------------------------
+-- yazi.nvim (programs.neovim plugins); the yazi binary is in systemPackages.
+-- \- opens yazi at the current file. Opening a directory (`nvim .`,
+-- `:e dir/`) shows yazi instead of netrw, which is turned off here.
+vim.g.loaded_netrwPlugin = 1
+local yazi_ok, yazi = pcall(require, "yazi")
+if yazi_ok then
+  yazi.setup({ open_for_directories = true })
+  vim.keymap.set("n", "-", "<cmd>Yazi<cr>", { desc = "Open yazi at the current file" })
+end
+
 -- Tree-sitter --------------------------------------------------------------
 -- Highlighting for every filetype that has a parser.
 vim.api.nvim_create_autocmd("FileType", {

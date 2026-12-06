@@ -228,6 +228,9 @@ xdg.mime = {
   };
 };
 environment.sessionVariables.NIXOS_OZONE_WL = "1";
+# Terminal for apps with Terminal=true (e.g. yazi in the DMS launcher). DMS
+# falls back to xterm, which is not installed, when this is unset.
+environment.sessionVariables.TERMINAL = "kitty";
 
 # Kitty's shell integration emulates bash startup but only probes for
 # /etc/bash.bashrc (Debian/Arch layout), never NixOS's /etc/bashrc, so the
@@ -242,6 +245,7 @@ programs.neovim = {
   configure = {
     packages.myPlugins.start = with pkgs.vimPlugins; [
       nvim-lspconfig
+      yazi-nvim # file manager inside nvim (yazi itself is in systemPackages)
       nvim-treesitter.withAllGrammars # parsers, prebuilt by Nix
       (pkgs.vimUtils.buildVimPlugin {
         pname = "base46";
