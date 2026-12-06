@@ -8,6 +8,9 @@ result-*
 __pycache__/
 dotfiles/dms/plugins/*
 !dotfiles/dms/plugins/desktopBarWidget/
+# Wallpaper carousel (Mod+Y), vendored from github.com/motor-dev/wallpaperCarousel @ 0ed803b
+!dotfiles/dms/plugins/wallpaperCarousel/
+dotfiles/dms/plugins/wallpaperCarousel/*.png
 dotfiles/dms/.changelog-*
 dotfiles/dms/.firstlaunch
 # DMS state folder: only session.json (widget positions etc.) is tracked

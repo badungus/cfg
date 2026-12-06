@@ -99,7 +99,7 @@ readlink -f ~/.config/niri ~/.config/DankMaterialShell ~/.local/state/dms
 
 ### 6. After the first login
 
-- **DMS plugins:** plugins installed from git (for example DankDesktopWeather) aren't tracked here; reinstall them from DMS settings. Only `desktopBarWidget` is part of the repo.
+- **DMS plugins:** plugins installed from git (for example DankDesktopWeather) aren't tracked here; reinstall them from DMS settings. Only `desktopBarWidget` and `wallpaperCarousel` (vendored, `Mod+Y`) are part of the repo.
 - **Desktop widget layout:** DMS saves widget positions per monitor, keyed by connector name (`eDP-1`, `DP-2`, …), in `dotfiles/dms-state/session.json`. A monitor with no saved layout shows every widget centered at the default size. Arrange them once (or copy another monitor's entries) and commit `session.json`. Find the connector names with `niri msg outputs`.
 - **Monitors:** niri's output defaults are used. For other scaling or arrangement, add `dotfiles/niri/cfg/outputs.kdl` (see the comment in `dotfiles/niri/config.kdl`).
 
