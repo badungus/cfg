@@ -2,11 +2,12 @@
   "materialWallpapers": {
     "": {
       "shared": {
-        "preset": "garden",
-        "seed": "#d0bcff"
+        "preset": "petal",
+        "seed": "#a6c8ff"
       }
     }
   },
+  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-7jeozo.jpg",
   "weatherLocation": "Solothurn",
   "weatherCoordinates": "47.3187400,7.6698284",
   "desktopWidgetInstancePositions": {
@@ -232,9 +233,10 @@
     }
   },
   "launcherLastMode": "apps",
+  "launcherLastQuery": "dms",
   "launcherQueryHistory": [
-    "steam",
     "dms",
+    "steam",
     "yazi",
     "l",
     "u",

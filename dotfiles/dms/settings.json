@@ -567,7 +567,9 @@
         "displayPreferences": [
           "all"
         ],
-        "widgetId": "music"
+        "widgetId": "music",
+        "cornerRadius": 10,
+        "opacity": 50
       }
     }
   ],
@@ -867,5 +869,6 @@
       "baseTheme": "github_light",
       "harmony": 0.3
     }
-  }
+  },
+  "audioShowStreamDevices": false
 }

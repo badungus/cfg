@@ -40,5 +40,9 @@ in
   # git-ignored.
   home.file.".local/state/dms".source = link "dms-state";
 
+  # Wallpapers live in the repo (session.json references them by path).
+  # Static images are tracked; animated/ is git-ignored because of file size.
+  home.file."Pictures/Wallpapers".source = link "wallpapers";
+
   programs.home-manager.enable = true;
 }

@@ -13,3 +13,8 @@ dotfiles/dms/.firstlaunch
 # DMS state folder: only session.json (widget positions etc.) is tracked
 dotfiles/dms-state/*
 !dotfiles/dms-state/session.json
+# Animated wallpapers are too big for git; back them up elsewhere (OneDrive)
+dotfiles/wallpapers/animated/*
+!dotfiles/wallpapers/animated/.gitkeep
+# Per-device, lives in /etc/nixos (see hosts/nixos/configuration.nix)
+hosts/nixos/hardware-configuration.nix
