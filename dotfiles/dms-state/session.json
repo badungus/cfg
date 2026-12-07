@@ -7,7 +7,7 @@
       }
     }
   },
-  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-7jeozo.jpg",
+  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-vp2wp5.jpg",
   "weatherLocation": "Solothurn",
   "weatherCoordinates": "47.3187400,7.6698284",
   "desktopWidgetInstancePositions": {
@@ -212,6 +212,7 @@
       }
     }
   },
+  "terminalOverride": "kitty",
   "wallpaperPathLight": "/home/badungus/Pictures/Wallpapers/wallhaven-vp2wp5.jpg",
   "wallpaperPathDark": "/home/badungus/Pictures/Wallpapers/wallhaven-vp2wp5.jpg",
   "themeModeAutoMode": "location",
@@ -233,11 +234,14 @@
     }
   },
   "launcherLastMode": "apps",
-  "launcherLastQuery": "dms",
+  "launcherLastQuery": "yaz",
   "launcherQueryHistory": [
+    "yaz",
+    "ya",
+    "yazi",
+    "az",
     "dms",
     "steam",
-    "yazi",
     "l",
     "u",
     "dux",
@@ -246,7 +250,6 @@
     "pdf",
     "oku",
     "sy",
-    "yaz",
     "wallpaper",
     "kitt",
     "alac",
