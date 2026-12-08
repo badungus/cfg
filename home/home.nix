@@ -44,5 +44,17 @@ in
   # Static images are tracked; animated/ is git-ignored because of file size.
   home.file."Pictures/Wallpapers".source = link "wallpapers";
 
+  programs.bash = {
+    enable = true;
+    # micromamba shell hook (Nix workaround): the Nix package's hook points at
+    # ".mamba-wrapped", which refuses to activate; rewrite that path to the
+    # "micromamba" wrapper so `micromamba activate` works (also in VS Code).
+    initExtra = ''
+      if command -v micromamba >/dev/null 2>&1; then
+          eval "$(micromamba shell hook --shell bash | sed "s|/nix/store/[^\"]*/bin/.mamba-wrapped|$(command -v micromamba)|g")"
+      fi
+    '';
+  };
+
   programs.home-manager.enable = true;
 }
