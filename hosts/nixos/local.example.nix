@@ -8,6 +8,6 @@
   hardware.nvidia = {
     modesetting.enable = true;
     open = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;  # 615.x — 595 hangs DX12 games (Xid 109)
   };
 }

@@ -1,0 +1,18 @@
+// Desktop monitor. niri picks the EDID "preferred" mode (60 Hz) by default,
+// so pin 240 Hz explicitly. Dual Mode (1080p@480) is flipped on the monitor
+// itself; afterwards press Super+Shift+M (scripts/best-mode.py) to apply the
+// best mode + scale for whichever half is active. Matched by make/model so it survives port changes;
+// on the laptop this output doesn't exist and the block is ignored.
+output "ASUSTek COMPUTER INC XG32UCWMG T8LMQS026893" {
+    mode "3840x2160@240.016"
+    scale 1.25
+    // VRR only while a window that asks for it (see window rule below) is on
+    // screen — always-on VRR can flicker on OLED in the desktop.
+    variable-refresh-rate on-demand=true
+}
+
+// Turn VRR on for Steam games (Proton windows get app-id steam_app_<id>).
+window-rule {
+    match app-id=r#"^steam_app_"#
+    variable-refresh-rate true
+}

@@ -7,7 +7,7 @@
       }
     }
   },
-  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-vp2wp5.jpg",
+  "wallpaperPath": "/home/badungus/Pictures/Wallpapers/wallhaven-2166p6.png",
   "weatherLocation": "Solothurn",
   "weatherCoordinates": "47.3187400,7.6698284",
   "desktopWidgetInstancePositions": {
@@ -210,6 +210,16 @@
           "y": 361.5
         }
       }
+    },
+    "DP-2": {
+      "width": 3072,
+      "height": 1728,
+      "positions": {
+        "lock_clock": {
+          "x": 2604,
+          "y": 759
+        }
+      }
     }
   },
   "terminalOverride": "kitty",
@@ -234,13 +244,20 @@
     }
   },
   "launcherLastMode": "apps",
-  "launcherLastQuery": "yaz",
+  "launcherLastQuery": "y",
   "launcherQueryHistory": [
-    "yaz",
-    "ya",
-    "yazi",
-    "az",
+    "y",
+    "s",
+    "b",
+    "st",
     "dms",
+    "dm",
+    "br",
+    "ya",
+    "sa",
+    "ste",
+    "stea",
+    "sola",
     "steam",
     "l",
     "u",

@@ -132,6 +132,8 @@ binds {
     Super+Shift+F { fullscreen-window; }
     // Edge-to-edge maximize (no gaps), like double-clicking a titlebar.
     Super+M { maximize-window-to-edges; }
+    // After flipping the monitor's Dual Mode (4K@240 <-> 1080p@480).
+    Super+Shift+M hotkey-overlay-title="Monitor: best mode" { spawn "python3" "/home/badungus/.config/niri/scripts/best-mode.py"; }
 
     Super+C { center-column; }
 

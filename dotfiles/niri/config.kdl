@@ -15,6 +15,7 @@ include "cfg/animations.kdl"
 include "cfg/window-rules.kdl"
 include "cfg/misc.kdl"
 include "cfg/binds.kdl"
+include "cfg/outputs.kdl"
 
 // ─── DankMaterialShell ──────────────────────────────────────────
 // Kept LAST so DMS wins on colors. Change your accent/wallpaper in DMS
@@ -30,8 +31,7 @@ include "dms/binds.kdl"      // Super+Space spotlight, Super+T terminal
 //                    cfg/layout.kdl and cfg/window-rules.kdl.
 //   dms/outputs.kdl, dms/windowrules.kdl, dms/cursor.kdl  — all empty.
 //
-// Monitors: single built-in eDP-1 (2240x1400 @ 60Hz, scale 1.5). niri's
-// defaults are already correct for it, so there is no outputs file. Run
-// `niri msg outputs` and add cfg/outputs.kdl if you plug in an external.
+// Monitors: built-in eDP-1 (laptop) uses niri defaults; the desktop
+// ASUS (DP-2) is pinned to 240 Hz + VRR in cfg/outputs.kdl.
 
 include "dms/cursor.kdl"

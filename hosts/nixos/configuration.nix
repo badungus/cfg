@@ -94,6 +94,10 @@ nix.settings = {
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
 
+# Logitech HID++ devices (Superlight 2 etc.): udev rules + Solaar GUI for DPI/polling rate
+hardware.logitech.wireless.enable = true;
+programs.solaar.enable = true;
+
 services.displayManager.dux-greeter = {
   enable = true;
   compositor = {
