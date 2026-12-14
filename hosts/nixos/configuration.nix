@@ -195,6 +195,7 @@ gcc
 cmake
 ninja
 micromamba
+uv
 ripgrep
 fd
 git
